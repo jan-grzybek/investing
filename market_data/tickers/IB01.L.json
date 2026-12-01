@@ -8,5 +8,10 @@
     "symbol": "IB01.L"
   },
   "schema_version": 1,
-  "splits": []
+  "splits": [
+    {
+      "date": "2021-07-26",
+      "split": 0.05043245833018131
+    }
+  ]
 }
