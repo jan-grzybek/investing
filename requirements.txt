@@ -19,7 +19,7 @@ cffi==2.1.1
     #   cairocffi
     #   cryptography
     #   curl-cffi
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via requests
 cryptography==50.0.2
     # via google-auth
@@ -29,7 +29,7 @@ curl-cffi==0.17.0
     # via yfinance
 defusedxml==0.7.1
     # via cairosvg
-google-auth==2.63.0
+google-auth==2.63.1
     # via
     #   google-auth-oauthlib
     #   gspread
@@ -39,7 +39,7 @@ gspread==6.2.1
     # via jg-investing (pyproject.toml)
 idna==3.20
     # via requests
-lxml==6.1.3
+lxml==6.2.1
     # via yfinance
 numpy==2.5.5
     # via
@@ -48,7 +48,7 @@ numpy==2.5.5
     #   yfinance
 oauthlib==4.0.1
     # via requests-oauthlib
-pandas==3.1.1
+pandas==3.1.2
     # via yfinance
 peewee==4.5.3
     # via yfinance
@@ -56,7 +56,7 @@ pillow==13.0.0
     # via
     #   cairosvg
     #   jg-investing (pyproject.toml)
-platformdirs==4.14.8
+platformdirs==4.14.9
     # via yfinance
 protobuf==7.36.2
     # via yfinance
