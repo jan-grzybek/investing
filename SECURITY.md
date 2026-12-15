@@ -50,6 +50,14 @@ world-readable** and act as a side channel for both classes of data.
   `investing.log.logger`; the package contains no `print()` calls in
   non-test code (other than the curated summary above). Do not
   reintroduce them.
+* The repository's artifact and log retention is **3 days**
+  (Settings -> Actions -> General), so whatever a leak put in a job log
+  is public for days, not months. GitHub removes the whole run record
+  with its logs, check results included: the Actions tab and
+  `gh run list` show only the last three days, and a merged PR older
+  than that shows "no checks" though they passed. For older deploy
+  history read the `github-pages` deployments
+  (`gh api repos/jan-grzybek/investing/deployments`), which are kept.
 * `_gspread_client` accepts the service-account JSON inline via the
   `GSHEET_CREDS` environment variable so the secret never lands on
   the runner's filesystem.
