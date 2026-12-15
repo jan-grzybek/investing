@@ -86,4 +86,58 @@ The privacy line is **net worth**: nothing may disclose an absolute portfolio va
 - Do not re-raise with runtime values in the message (e.g. `raise ValueError(f"bad row: {row!r}")`). Follow the `SheetParseError` pattern in [`investing/sheets.py`](investing/sheets.py) — coordinates only, never cell contents.
 - Do not add `--no-redact` escape hatches for CI; reproduce failures locally with `.venv/bin/python -m investing`.
 
+## Every observed issue becomes a GitHub issue
+
+Anything wrong or missing that you notice here — a bug, a missing feature, a
+stale or vulnerable dependency, a flaky test, doc drift, dead code, a weak
+gate — is filed as an issue on `jan-grzybek/investing`, **whether or not it
+belongs to the task at hand**. Do not silently fix out-of-scope things, and do
+not leave them as a remark in chat or a `TODO` comment: either fix it inside
+the current change, or file it. Noticed while working in another repo? File it
+here all the same.
+
+**This repo is public, so issues are world-readable.** The rules in
+"Secrets and private data" above apply to every title, body and comment: no
+sheet IDs, no credentials, no share counts, cash or absolute USD figures, no
+raw sheet rows or values copied from a real build. Describe with synthetic
+numbers or with coordinates only. A finding that is itself a leak or a security
+hole is **not** a public issue — open a draft private advisory instead (the repo's
+Security tab, or `gh api -X POST repos/jan-grzybek/investing/security-advisories`;
+see [SECURITY.md](SECURITY.md)) and tell the owner in chat.
+
+How to file:
+
+1. `gh` defaults to the work account. Run `gh auth status`, and if the active
+   account is not `jan-grzybek`, `gh auth switch -u jan-grzybek`, immediately
+   before each write — it reverts on its own.
+2. Search first: `gh issue list -R jan-grzybek/investing -s all -S "<words>"`.
+   An open match gets a comment with the new evidence instead of a duplicate. A
+   match closed as not planned stays closed unless the new evidence changes the
+   case — then comment there and say why.
+3. `gh issue create -R jan-grzybek/investing` with a title that states the
+   defect or the gap (not the fix), and a body holding: what was observed;
+   where (`path:line` at the commit SHA); how to reproduce it or the evidence;
+   the impact on the published site or the build; a suggested fix, if known;
+   and what work it was found during.
+4. Triage with labels — exactly one type, one priority, at least one area:
+   - **type:** `bug` · `enhancement` · `documentation` · `dependencies` ·
+     `chore` (refactor, cleanup, test gaps, tooling; no behaviour change)
+   - **priority:**
+     `P1` — the published page shows something wrong or is broken, the deploy
+     or CI on `main` is red, or a privacy guard is weakened;
+     `P2` — a real defect or gap with contained impact (an edge-case holding,
+     a degraded fallback, a weaker-than-intended check);
+     `P3` — polish, cleanup, nice-to-have.
+   - **area:** `area:pipeline` (sheet ingest, holdings, trades, performance,
+     fx, market data) · `area:webpage` (rendering, assets, CSP, page a11y) ·
+     `area:build` (CI, deploy, pre-commit, asset build, lockfiles, tooling)
+   - add `needs-decision` when the fix depends on a choice of behaviour that is
+     the owner's to make.
+5. List the issues you filed, with their URLs, in your final reply.
+
+`maintenance`, `sector`, `logo`, `invalid-override` and `ticker:*` belong to
+the build's maintenance notifier (see CONTRIBUTING.md), which dedupes on them.
+Do not hand-file issues with that label set; a missing sector or logo is the
+notifier's to report.
+
 Internal workflow notes: [CONTRIBUTING.md](CONTRIBUTING.md). Security policy: [SECURITY.md](SECURITY.md).
