@@ -35,7 +35,7 @@ click==8.5.1
     # via pip-tools
 coverage==7.18.0
     # via pytest-cov
-cryptography==50.0.2
+cryptography==51.0.1
     # via google-auth
 csscompressor==0.9.5
     # via jg-investing (pyproject.toml)
