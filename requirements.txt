@@ -29,11 +29,11 @@ curl-cffi==0.17.1
     # via yfinance
 defusedxml==0.7.1
     # via cairosvg
-google-auth==2.63.5
+google-auth==2.63.7
     # via
     #   google-auth-oauthlib
     #   gspread
-google-auth-oauthlib==1.5.0
+google-auth-oauthlib==1.6.0
     # via gspread
 gspread==6.2.1
     # via jg-investing (pyproject.toml)
@@ -56,9 +56,9 @@ pillow==13.0.0
     # via
     #   cairosvg
     #   jg-investing (pyproject.toml)
-platformdirs==4.14.10
+platformdirs==4.16.0
     # via yfinance
-protobuf==7.37.0
+protobuf==7.37.1
     # via yfinance
 pyasn1==0.6.5
     # via pyasn1-modules
@@ -79,7 +79,7 @@ requests==2.34.2
     #   yfinance
 requests-oauthlib==2.0.0
     # via google-auth-oauthlib
-soupsieve==4.1.4
+soupsieve==4.1.6
     # via beautifulsoup4
 tinycss2==1.5.1
     # via
@@ -89,7 +89,7 @@ typing-extensions==4.16.0
     # via beautifulsoup4
 tzdata==2026.6
     # via python-dateutil
-urllib3==2.8.0
+urllib3==2.8.1
     # via requests
 webencodings==0.6.1
     # via
@@ -97,5 +97,5 @@ webencodings==0.6.1
     #   tinycss2
 websockets==17.4
     # via yfinance
-yfinance==1.8.0
+yfinance==1.9.0
     # via jg-investing (pyproject.toml)
