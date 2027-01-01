@@ -1,5 +1,10 @@
 {
-  "dividends": [],
+  "dividends": [
+    {
+      "date": "2026-12-31",
+      "dividend": 0.44
+    }
+  ],
   "info": {
     "currency": "USD",
     "exchange": "NMS",
